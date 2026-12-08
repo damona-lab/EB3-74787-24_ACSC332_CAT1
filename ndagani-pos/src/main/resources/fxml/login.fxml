@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ke.ndagani.view.LoginController" styleClass="login-page">
+    <HBox maxWidth="900" maxHeight="560" styleClass="login-card">
+        <VBox alignment="CENTER_LEFT" spacing="20" styleClass="login-brand">
+            <padding><Insets top="48" right="42" bottom="48" left="42"/></padding>
+            <Label text="NDAGANI" styleClass="brand-mark"/>
+            <Region minHeight="8"/>
+            <Label text="Good business\ngrows from\nthe ground up." styleClass="brand-headline" wrapText="true"/>
+            <Label text="A simple, reliable point of sale for your agrovet." styleClass="brand-copy" wrapText="true"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="SALES  ·  STOCK  ·  REPORTS" styleClass="brand-footer"/>
+        </VBox>
+
+        <VBox alignment="CENTER_LEFT" spacing="16" styleClass="login-form">
+            <padding><Insets top="54" right="56" bottom="54" left="56"/></padding>
+            <Label text="Welcome back" styleClass="form-title"/>
+            <Label text="Sign in to continue to your store." styleClass="form-subtitle"/>
+            <Region minHeight="10"/>
+
+            <Label text="USERNAME" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="Enter your username" styleClass="login-input"
+                       accessibleText="Username" maxWidth="Infinity"/>
+
+            <Label text="PASSWORD" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="login-input"
+                           accessibleText="Password" onAction="#onLogin" maxWidth="Infinity"/>
+
+            <Label fx:id="messageLabel" styleClass="login-message" wrapText="true" minHeight="18"/>
+            <Button fx:id="loginButton" text="Sign in" defaultButton="true" maxWidth="Infinity"
+                    styleClass="login-submit" onAction="#onLogin"/>
+            <Label text="Your account is protected with secure password verification." styleClass="security-note"
+                   wrapText="true"/>
+        </VBox>
+    </HBox>
+</StackPane>

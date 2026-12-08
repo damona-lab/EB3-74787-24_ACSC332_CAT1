@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ke.ndagani.view.MainController">
+    <top>
+        <VBox styleClass="main-shell">
+            <MenuBar styleClass="main-menu">
+                <Menu text="_Sales">
+                    <MenuItem fx:id="newSaleItem" text="New sale / refresh products" onAction="#onNewSale"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Log out" onAction="#onLogout"/>
+                </Menu>
+                <Menu fx:id="stockMenu" text="S_tock">
+                    <MenuItem fx:id="stockLevelsItem" text="View stock levels" onAction="#onStockLevels"/>
+                </Menu>
+                <Menu fx:id="headOfficeMenu" text="_Head Office">
+                    <MenuItem fx:id="syncItem" text="Sync with Head Office" onAction="#onSync"/>
+                </Menu>
+                <Menu fx:id="adminMenu" text="_Admin">
+                    <MenuItem fx:id="backOfficeItem" text="Open Back Office" onAction="#onOpenBackOffice"/>
+                </Menu>
+            </MenuBar>
+            <HBox styleClass="app-header" spacing="12">
+                <VBox spacing="2">
+                    <Label text="NDAGANI AGROVET" styleClass="app-name"/>
+                    <Label text="POINT OF SALE" styleClass="app-tagline"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="userLabel" styleClass="user-label"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <fx:include fx:id="pos" source="pos.fxml"/>
+    </center>
+    <bottom>
+        <HBox spacing="8" alignment="CENTER_LEFT" styleClass="status-bar">
+            <padding><Insets top="4" right="10" bottom="4" left="10"/></padding>
+            <ProgressIndicator fx:id="syncProgress" prefWidth="18" prefHeight="18" visible="false"/>
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,7 @@
+# Price changes decided at the Chuka head office (read by HeadOfficeServer on every request).
+# Format: productId,newPrice[,effectiveDate yyyy-MM-dd]
+# Edit this file while the server is running to demonstrate a sync.
+6,4950.00
+7,3650.00
+1,540.00
+16,1300.00

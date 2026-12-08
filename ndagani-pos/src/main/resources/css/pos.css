@@ -1,0 +1,176 @@
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #24352a;
+    -fx-background-color: #f2f6f2;
+}
+
+.main-shell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #dce6dc transparent;
+}
+
+.main-menu {
+    -fx-background-color: #173d2b;
+    -fx-padding: 5px 10px;
+}
+
+.menu-bar .label { -fx-text-fill: #eef7ef; }
+.menu-bar .menu:hover, .menu-bar .menu:showing { -fx-background-color: #28573e; }
+.context-menu { -fx-background-color: #ffffff; -fx-padding: 5px; }
+.menu-item .label { -fx-text-fill: #24352a; }
+.menu-item:focused { -fx-background-color: #e3f0e5; }
+
+.app-header {
+    -fx-background-color: #205338;
+    -fx-padding: 10px 20px;
+    -fx-alignment: center-left;
+}
+
+.app-name { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: white; }
+.app-tagline { -fx-text-fill: #cfe2d3; -fx-font-size: 11px; }
+.user-label { -fx-text-fill: #f1f7f1; -fx-font-weight: bold; }
+
+.pos-dashboard { -fx-background-color: #f2f6f2; }
+.catalog-area { -fx-background-color: transparent; }
+.catalog-panel, .cart-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e0e9e0;
+    -fx-border-radius: 12px;
+    -fx-padding: 16px;
+}
+.catalog-panel { -fx-effect: dropshadow(gaussian, rgba(24, 61, 41, 0.06), 12, 0, 0, 3); }
+.cart-panel { -fx-effect: dropshadow(gaussian, rgba(24, 61, 41, 0.08), 14, 0, 0, 3); }
+
+.eyebrow { -fx-text-fill: #588068; -fx-font-size: 10px; -fx-font-weight: bold; }
+.section-title { -fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #1c3828; }
+.section-subtitle { -fx-font-size: 12px; -fx-text-fill: #718076; }
+.heading { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1c3828; }
+.available-label { -fx-text-fill: #65776a; -fx-font-size: 12px; }
+
+.text-field, .combo-box-base {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d7e1d8;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-padding: 8px 10px;
+    -fx-prompt-text-fill: #98a49a;
+}
+.text-field:focused, .combo-box-base:focused {
+    -fx-border-color: #4d8b60;
+    -fx-effect: dropshadow(gaussian, rgba(48, 117, 68, 0.12), 7, 0, 0, 1);
+}
+
+.button {
+    -fx-background-color: #e9f1ea;
+    -fx-background-radius: 7px;
+    -fx-text-fill: #28533a;
+    -fx-font-weight: bold;
+    -fx-padding: 9px 15px;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #dceade; }
+.button:disabled { -fx-opacity: 0.55; -fx-cursor: default; }
+.primary-button { -fx-background-color: #347548; -fx-text-fill: white; }
+.primary-button:hover { -fx-background-color: #28643b; }
+.remove-button { -fx-background-color: #fff1ed; -fx-text-fill: #a54632; }
+.remove-button:hover { -fx-background-color: #ffe3dc; }
+
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #e2e9e2;
+    -fx-border-radius: 8px;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: #edf1ed;
+    -fx-fixed-cell-size: 38px;
+}
+.table-view .column-header-background { -fx-background-color: #f3f7f3; }
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #e3eae3 transparent;
+    -fx-size: 38px;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #617267;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 0 9px;
+}
+.table-row-cell { -fx-background-color: white; -fx-border-color: transparent; }
+.table-row-cell:odd { -fx-background-color: #fbfcfb; }
+.table-row-cell:hover { -fx-background-color: #f0f6f1; }
+.table-row-cell:selected { -fx-background-color: #e2f0e4; }
+.table-row-cell:selected .text { -fx-fill: #204d31; }
+.table-cell { -fx-padding: 0 9px; -fx-text-fill: #34463a; }
+
+.cart-total-box {
+    -fx-background-color: #f3f8f3;
+    -fx-background-radius: 9px;
+    -fx-padding: 12px;
+}
+.total { -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #1f5733; }
+.checkout {
+    -fx-background-color: #2f7545;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 18px;
+}
+.checkout:hover { -fx-background-color: #245f38; }
+.checkout:disabled { -fx-background-color: #aab8ad; -fx-text-fill: white; }
+
+.status-bar { -fx-background-color: #e8efe8; -fx-padding: 7px 14px; }
+.status-label { -fx-text-fill: #526557; -fx-font-size: 12px; }
+.progress-indicator { -fx-progress-color: #347548; }
+.error { -fx-text-fill: #b33b31; }
+
+.login-page {
+    -fx-background-color: linear-gradient(to bottom right, #f5f7f2, #e8eee6);
+    -fx-padding: 36px;
+}
+.login-card {
+    -fx-background-color: white;
+    -fx-background-radius: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(23, 55, 34, 0.14), 30, 0, 0, 12);
+}
+.login-brand {
+    -fx-background-color: linear-gradient(to bottom right, #1c5337, #123d2a);
+    -fx-background-radius: 18px 0 0 18px;
+    -fx-pref-width: 390px;
+    -fx-min-width: 330px;
+}
+.brand-mark { -fx-text-fill: #d7efda; -fx-font-size: 13px; -fx-font-weight: bold; -fx-letter-spacing: 3px; }
+.brand-headline { -fx-text-fill: white; -fx-font-size: 35px; -fx-font-weight: bold; }
+.brand-copy { -fx-text-fill: #d0e1d4; -fx-font-size: 14px; -fx-line-spacing: 4px; }
+.brand-footer { -fx-text-fill: #b8d5bd; -fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 1.5px; }
+.login-form { -fx-background-color: white; -fx-background-radius: 0 18px 18px 0; -fx-pref-width: 460px; }
+.form-title { -fx-text-fill: #1b3827; -fx-font-size: 27px; -fx-font-weight: bold; }
+.form-subtitle { -fx-text-fill: #78847a; -fx-font-size: 13px; }
+.field-label { -fx-text-fill: #43584a; -fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 1px; }
+.login-form .login-input {
+    -fx-pref-height: 46px;
+    -fx-background-color: #fbfcfa;
+    -fx-border-color: #dce5dc;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 0 13px;
+    -fx-font-size: 13px;
+}
+.login-form .login-input:focused { -fx-border-color: #44845a; -fx-background-color: white; }
+.login-message { -fx-text-fill: #b33b31; -fx-font-size: 12px; }
+.login-submit {
+    -fx-background-color: #2f7545;
+    -fx-background-radius: 8px;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-pref-height: 47px;
+    -fx-cursor: hand;
+}
+.login-submit:hover { -fx-background-color: #245f38; }
+.security-note { -fx-text-fill: #849086; -fx-font-size: 11px; -fx-padding: 4px 0 0 0; }
+
+/* Invalid quantity remains clearly marked for the cashier. */
+.text-field.invalid { -fx-border-color: #c74438; -fx-border-width: 2px; -fx-border-radius: 7px; }

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ke.ndagani.view.PosController" styleClass="pos-dashboard">
+    <padding><Insets top="18" right="20" bottom="14" left="20"/></padding>
+    <top>
+        <VBox spacing="12" styleClass="catalog-area">
+            <BorderPane.margin><Insets bottom="14"/></BorderPane.margin>
+            <HBox spacing="14" alignment="CENTER_LEFT">
+                <VBox spacing="3">
+                    <Label text="SALES DESK" styleClass="eyebrow"/>
+                    <Label text="Product catalogue" styleClass="section-title"/>
+                    <Label text="Find an item, check availability, and add it to the sale." styleClass="section-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="searchField" promptText="Search by name or category" prefWidth="260"
+                           onAction="#onSearch"/>
+                <Button fx:id="searchButton" text="Search" styleClass="primary-button" onAction="#onSearch"/>
+                <ProgressIndicator fx:id="progress" prefWidth="24" prefHeight="24" visible="false"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="12" styleClass="catalog-panel">
+            <BorderPane.margin><Insets right="14"/></BorderPane.margin>
+            <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="prodNameCol" text="Product" prefWidth="240"/>
+                    <TableColumn fx:id="prodCategoryCol" text="Category" prefWidth="120"/>
+                    <TableColumn fx:id="prodPriceCol" text="Price" prefWidth="100"/>
+                    <TableColumn fx:id="prodStockCol" text="Stock" prefWidth="60"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <VBox spacing="2">
+                    <Label text="QUANTITY" styleClass="eyebrow"/>
+                    <Label fx:id="availableLabel" styleClass="available-label"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="quantityField" text="1" prefWidth="70"/>
+                <Button fx:id="addButton" text="Add to cart" styleClass="primary-button"
+                        onAction="#onAddToCart" disable="true"/>
+            </HBox>
+        </VBox>
+    </center>
+    <right>
+        <VBox spacing="12" prefWidth="390" styleClass="cart-panel">
+            <BorderPane.margin><Insets left="2"/></BorderPane.margin>
+            <Label text="CURRENT SALE" styleClass="eyebrow"/>
+            <Label text="Your cart" styleClass="heading"/>
+            <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="cartNameCol" text="Product" prefWidth="170"/>
+                    <TableColumn fx:id="cartQtyCol" text="Qty" prefWidth="45"/>
+                    <TableColumn fx:id="cartPriceCol" text="Price" prefWidth="95"/>
+                    <TableColumn fx:id="cartTotalCol" text="Line total" prefWidth="105"/>
+                </columns>
+            </TableView>
+            <Button text="Remove selected line" styleClass="remove-button" onAction="#onRemoveLine"/>
+            <VBox styleClass="cart-total-box" spacing="4">
+                <Label text="SALE TOTAL" styleClass="eyebrow"/>
+                <Label fx:id="totalLabel" styleClass="total"/>
+            </VBox>
+            <HBox spacing="8">
+                <ComboBox fx:id="methodBox" prefWidth="110"/>
+                <TextField fx:id="referenceField" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <Button fx:id="checkoutButton" text="Complete sale" maxWidth="Infinity"
+                    styleClass="checkout" onAction="#onCheckout"/>
+        </VBox>
+    </right>
+</BorderPane>
