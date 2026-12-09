@@ -1,5 +1,6 @@
 package ke.ndagani.rmi;
 
+import java.math.BigDecimal;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 import java.time.LocalDate;
@@ -24,5 +25,5 @@ public interface HeadOfficeService extends Remote {
      * @param total      the total sales in KES
      * @throws RemoteException if the call fails
      */
-    void submitDailyTotal(String branchCode, LocalDate date, double total) throws RemoteException;
+    void submitDailyTotal(String branchCode, LocalDate date, BigDecimal total) throws RemoteException;
 }

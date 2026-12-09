@@ -24,6 +24,7 @@
                 </Menu>
             </MenuBar>
             <HBox styleClass="app-header" spacing="12">
+                <Label text="N" styleClass="brand-emblem"/>
                 <VBox spacing="2">
                     <Label text="NDAGANI AGROVET" styleClass="app-name"/>
                     <Label text="POINT OF SALE" styleClass="app-tagline"/>

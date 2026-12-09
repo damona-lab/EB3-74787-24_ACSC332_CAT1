@@ -9,14 +9,14 @@
     <top>
         <VBox spacing="12" styleClass="catalog-area">
             <BorderPane.margin><Insets bottom="14"/></BorderPane.margin>
-            <HBox spacing="14" alignment="CENTER_LEFT">
+            <HBox spacing="14" alignment="CENTER_LEFT" styleClass="catalog-toolbar">
                 <VBox spacing="3">
                     <Label text="SALES DESK" styleClass="eyebrow"/>
                     <Label text="Product catalogue" styleClass="section-title"/>
                     <Label text="Find an item, check availability, and add it to the sale." styleClass="section-subtitle"/>
                 </VBox>
                 <Region HBox.hgrow="ALWAYS"/>
-                <TextField fx:id="searchField" promptText="Search by name or category" prefWidth="260"
+                <TextField fx:id="searchField" promptText="Search products or categories" prefWidth="260"
                            onAction="#onSearch"/>
                 <Button fx:id="searchButton" text="Search" styleClass="primary-button" onAction="#onSearch"/>
                 <ProgressIndicator fx:id="progress" prefWidth="24" prefHeight="24" visible="false"/>
@@ -40,7 +40,7 @@
                     <Label fx:id="availableLabel" styleClass="available-label"/>
                 </VBox>
                 <Region HBox.hgrow="ALWAYS"/>
-                <TextField fx:id="quantityField" text="1" prefWidth="70"/>
+                <TextField fx:id="quantityField" text="1" prefWidth="70" styleClass="quantity-input"/>
                 <Button fx:id="addButton" text="Add to cart" styleClass="primary-button"
                         onAction="#onAddToCart" disable="true"/>
             </HBox>
@@ -51,6 +51,7 @@
             <BorderPane.margin><Insets left="2"/></BorderPane.margin>
             <Label text="CURRENT SALE" styleClass="eyebrow"/>
             <Label text="Your cart" styleClass="heading"/>
+            <Label text="Check the items and payment details before completing." styleClass="panel-caption"/>
             <TableView fx:id="cartTable" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="cartNameCol" text="Product" prefWidth="170"/>
@@ -61,13 +62,16 @@
             </TableView>
             <Button text="Remove selected line" styleClass="remove-button" onAction="#onRemoveLine"/>
             <VBox styleClass="cart-total-box" spacing="4">
-                <Label text="SALE TOTAL" styleClass="eyebrow"/>
+                <Label text="AMOUNT DUE" styleClass="eyebrow"/>
                 <Label fx:id="totalLabel" styleClass="total"/>
             </VBox>
-            <HBox spacing="8">
-                <ComboBox fx:id="methodBox" prefWidth="110"/>
-                <TextField fx:id="referenceField" HBox.hgrow="ALWAYS"/>
-            </HBox>
+            <VBox spacing="6" styleClass="payment-section">
+                <Label text="PAYMENT" styleClass="eyebrow"/>
+                <HBox spacing="8">
+                    <ComboBox fx:id="methodBox" prefWidth="112"/>
+                    <TextField fx:id="referenceField" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
             <Button fx:id="checkoutButton" text="Complete sale" maxWidth="Infinity"
                     styleClass="checkout" onAction="#onCheckout"/>
         </VBox>

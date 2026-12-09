@@ -32,7 +32,7 @@ public interface SaleDao {
      * @throws DaoException on database failure
      */
     BigDecimal totalForDate(LocalDate date) throws DaoException;
-
+  
     /**
      * Quantity sold and amount earned for one product on one day.
      *
@@ -49,5 +49,5 @@ public interface SaleDao {
      * @return number of rows in the sales table
      * @throws DaoException on database failure
      */
-    int countSales() throws DaoException; 
+    int countSales() throws DaoException;
 }

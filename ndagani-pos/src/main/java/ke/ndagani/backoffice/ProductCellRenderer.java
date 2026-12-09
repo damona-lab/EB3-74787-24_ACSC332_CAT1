@@ -3,9 +3,11 @@ package ke.ndagani.backoffice;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
+
 import javax.swing.JLabel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
+
 import ke.ndagani.model.Product;
 import ke.ndagani.util.Money;
 
@@ -36,7 +38,7 @@ public class ProductCellRenderer extends DefaultTableCellRenderer {
             setText(Money.format(p.getUnitPrice()));                       // KES 1,250.00
         }
         if (!isSelected && col == ProductTableModel.COL_STOCK && p.isLowStock()) {
-            setForeground(new Color(177, 55, 47));                          // at or below reorder level
+            setForeground(new Color(177, 55, 47));                          // at or below reorder level 
             setFont(getFont().deriveFont(Font.BOLD));
         }
         return this;

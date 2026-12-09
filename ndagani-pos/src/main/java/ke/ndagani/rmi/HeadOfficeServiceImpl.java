@@ -18,7 +18,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -76,13 +75,13 @@ public class HeadOfficeServiceImpl extends UnicastRemoteObject implements HeadOf
 
     /** {@inheritDoc} */
     @Override
-    public void submitDailyTotal(String branchCode, LocalDate date, double total) throws RemoteException {
+    public void submitDailyTotal(String branchCode, LocalDate date, BigDecimal total) throws RemoteException {
         if (branchCode == null || !branchCode.matches("[A-Za-z0-9_-]{1,30}") || date == null
-                || !Double.isFinite(total) || total < 0) {
+                || total == null || total.signum() < 0) {
             throw new IllegalArgumentException("Invalid daily total submission");
         }
         String line = LocalDateTime.now().withNano(0) + "," + branchCode + "," + date + ","
-                + String.format(Locale.ROOT, "%.2f", total);
+                + total.setScale(2, java.math.RoundingMode.HALF_UP).toPlainString();
         System.out.println("[head office] Daily total received: " + line);
         try {
             Files.writeString(TOTALS_FILE, line + System.lineSeparator(), StandardCharsets.UTF_8,

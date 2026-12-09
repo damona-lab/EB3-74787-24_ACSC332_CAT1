@@ -114,19 +114,93 @@ public class BackOfficeApp {
         frame.setLayout(new BorderLayout());
         frame.getContentPane().setBackground(APP_BACKGROUND);
         frame.setJMenuBar(buildMenuBar());
-        frame.add(buildProductForm(), BorderLayout.WEST);       // GridBagLayout panel inside a BorderLayout
-        tabs.addTab("Products", new JScrollPane(buildProductTable()));
+        frame.add(buildHeader(), BorderLayout.NORTH);
+        JPanel workspace = new JPanel(new BorderLayout(16, 0));
+        workspace.setBackground(APP_BACKGROUND);
+        workspace.setBorder(BorderFactory.createEmptyBorder(18, 20, 16, 20));
+        JPanel form = buildProductForm();
+        form.setPreferredSize(new Dimension(330, 0));
+        workspace.add(form, BorderLayout.WEST);
+        tabs.addTab("  Products  ", buildProductsPanel());
         tabs.addTab("Daily sales report", buildReportPanel());
-        frame.add(tabs, BorderLayout.CENTER);
+        styleTabs();
+        workspace.add(tabs, BorderLayout.CENTER);
+        frame.add(workspace, BorderLayout.CENTER);
         statusLabel.setOpaque(true);
         statusLabel.setBackground(new Color(232, 239, 232));
         statusLabel.setForeground(new Color(82, 101, 87));
         statusLabel.setBorder(BorderFactory.createEmptyBorder(8, 12, 8, 12));
         frame.add(statusLabel, BorderLayout.SOUTH);
-        frame.setSize(1100, 600);
+        frame.setMinimumSize(new Dimension(980, 620));
+        frame.setSize(1180, 720);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
         loadProducts();
+    }
+
+    private JPanel buildHeader() {
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBackground(DARK_GREEN);
+        header.setBorder(BorderFactory.createEmptyBorder(18, 24, 18, 24));
+        JPanel titles = new JPanel(new GridLayout(2, 1, 0, 3));
+        titles.setOpaque(false);
+        JLabel brand = new JLabel("NDAGANI AGROVET");
+        brand.setForeground(new Color(214, 235, 218));
+        brand.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        JLabel title = new JLabel("Back office dashboard");
+        title.setForeground(Color.WHITE);
+        title.setFont(new Font("Segoe UI", Font.BOLD, 23));
+        titles.add(brand);
+        titles.add(title);
+        JLabel badge = new JLabel(" ADMINISTRATION  ");
+        badge.setOpaque(true);
+        badge.setBackground(DARK_GREEN);
+        badge.setForeground(Color.WHITE);
+        badge.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        badge.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(113, 151, 123)),
+                BorderFactory.createEmptyBorder(8, 10, 8, 10)));
+        header.add(titles, BorderLayout.WEST);
+        header.add(badge, BorderLayout.EAST);
+        return header;
+    }
+
+    private JPanel buildProductsPanel() {
+        JPanel panel = new JPanel(new BorderLayout(0, 12));
+        panel.setBackground(APP_BACKGROUND);
+        panel.setBorder(BorderFactory.createEmptyBorder(12, 12, 4, 4));
+        panel.add(sectionHeading("Product catalogue", "Manage prices, stock levels and reorder points."), BorderLayout.NORTH);
+        JScrollPane scroll = new JScrollPane(buildProductTable());
+        styleScrollPane(scroll);
+        panel.add(scroll, BorderLayout.CENTER);
+        return panel;
+    }
+
+    private JPanel sectionHeading(String titleText, String subtitleText) {
+        JPanel heading = new JPanel(new GridLayout(2, 1, 0, 4));
+        heading.setOpaque(false);
+        JLabel title = new JLabel(titleText);
+        title.setFont(new Font("Segoe UI", Font.BOLD, 19));
+        title.setForeground(DARK_GREEN);
+        JLabel subtitle = new JLabel(subtitleText);
+        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        subtitle.setForeground(new Color(111, 127, 115));
+        heading.add(title);
+        heading.add(subtitle);
+        return heading;
+    }
+
+    private void styleTabs() {
+        tabs.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        tabs.setForeground(TEXT);
+        tabs.setBackground(APP_BACKGROUND);
+        tabs.setBorder(BorderFactory.createEmptyBorder());
+        tabs.setTabLayoutPolicy(JTabbedPane.WRAP_TAB_LAYOUT);
+    }
+
+    private static void styleScrollPane(JScrollPane scroll) {
+        scroll.setBorder(BorderFactory.createLineBorder(new Color(222, 232, 223)));
+        scroll.getViewport().setBackground(Color.WHITE);
     }
 
     // ------------------------------------------------------------------ sign-in
@@ -196,23 +270,35 @@ public class BackOfficeApp {
         JPanel form = new JPanel(new GridBagLayout());
         form.setBackground(Color.WHITE);
         form.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(220, 231, 221), 1),
-                        "Product details"),
-                BorderFactory.createEmptyBorder(8, 8, 8, 8)));
+                BorderFactory.createLineBorder(new Color(222, 232, 223), 1),
+                BorderFactory.createEmptyBorder(18, 16, 14, 16)));
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(4, 6, 4, 6);
         gbc.anchor = GridBagConstraints.WEST;
+        JLabel formTitle = new JLabel("Product details");
+        formTitle.setFont(new Font("Segoe UI", Font.BOLD, 17));
+        formTitle.setForeground(DARK_GREEN);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        form.add(formTitle, gbc);
         String[] labels = {"Name", "Category", "Unit price (KES)", "Stock", "Reorder level"};
         JTextField[] fields = {nameField, categoryField, priceField, stockField, reorderField};
         for (int i = 0; i < labels.length; i++) {
             gbc.gridx = 0;
-            gbc.gridy = i;
+            gbc.gridy = i + 1;
+            gbc.gridwidth = 1;
             gbc.fill = GridBagConstraints.NONE;
             form.add(new JLabel(labels[i]), gbc);
             gbc.gridx = 1;
             gbc.fill = GridBagConstraints.HORIZONTAL;
             gbc.weightx = 1;
             form.add(fields[i], gbc);
+            fields[i].setPreferredSize(new Dimension(130, 34));
+            fields[i].setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(new Color(213, 225, 215)),
+                    BorderFactory.createEmptyBorder(5, 8, 5, 8)));
         }
         JButton add = new JButton("Add product");
         JButton edit = new JButton("Save changes");
@@ -232,12 +318,12 @@ public class BackOfficeApp {
         buttons.add(delete);
         buttons.add(clear);
         gbc.gridx = 0;
-        gbc.gridy = labels.length;
+        gbc.gridy = labels.length + 1;
         gbc.gridwidth = 2;
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(14, 6, 4, 6);
         form.add(buttons, gbc);
-        gbc.gridy = labels.length + 1;
+        gbc.gridy = labels.length + 2;
         gbc.weighty = 1;
         form.add(new JLabel("<html><i>Select a row to edit or delete it.</i></html>"), gbc);
         return form;
@@ -246,7 +332,7 @@ public class BackOfficeApp {
     private JTable buildProductTable() {
         productTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         productTable.setAutoCreateRowSorter(true);
-        productTable.setRowHeight(24);
+        productTable.setRowHeight(36);
         styleTable(productTable);
         ProductCellRenderer renderer = new ProductCellRenderer();
         for (int i = 0; i < productTable.getColumnCount(); i++) {
@@ -262,12 +348,13 @@ public class BackOfficeApp {
 
     private JPanel buildReportPanel() {
         JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        panel.setBorder(BorderFactory.createEmptyBorder(16, 16, 12, 12));
         dateSpinner.setEditor(new JSpinner.DateEditor(dateSpinner, "yyyy-MM-dd"));
         progressBar.setStringPainted(true);
         progressBar.setPreferredSize(new Dimension(220, 24));
         loadReportButton.addActionListener(e -> loadReport());
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
+        top.add(sectionHeading("Daily sales report", "Review sales totals for a selected day."));
         top.add(new JLabel("Date:"));
         top.add(dateSpinner);
         top.add(loadReportButton);
@@ -281,7 +368,9 @@ public class BackOfficeApp {
         reportTotalLabel.setForeground(GREEN);
         reportTotalLabel.setFont(reportTotalLabel.getFont().deriveFont(Font.BOLD, 14f));
         panel.add(top, BorderLayout.NORTH);
-        panel.add(new JScrollPane(reportTable), BorderLayout.CENTER);
+        JScrollPane reportScroll = new JScrollPane(reportTable);
+        styleScrollPane(reportScroll);
+        panel.add(reportScroll, BorderLayout.CENTER);
         panel.add(reportTotalLabel, BorderLayout.SOUTH);
         return panel;
     }
@@ -455,6 +544,9 @@ public class BackOfficeApp {
         UIManager.put("MenuItem.background", Color.WHITE);
         UIManager.put("MenuItem.foreground", TEXT);
         UIManager.put("defaultFont", new Font("Segoe UI", Font.PLAIN, 13));
+        UIManager.put("ProgressBar.foreground", GREEN);
+        UIManager.put("ProgressBar.background", new Color(225, 234, 226));
+        UIManager.put("TabbedPane.focus", PALE_GREEN);
     }
 
     private static void styleTable(JTable table) {
@@ -465,6 +557,8 @@ public class BackOfficeApp {
         table.setSelectionForeground(DARK_GREEN);
         table.setFillsViewportHeight(true);
         table.setShowGrid(false);
+        table.setShowHorizontalLines(true);
+        table.setGridColor(new Color(237, 242, 237));
         table.setIntercellSpacing(new Dimension(0, 1));
         table.setRowMargin(1);
         JTableHeader header = table.getTableHeader();
@@ -472,6 +566,7 @@ public class BackOfficeApp {
         header.setForeground(Color.WHITE);
         header.setFont(new Font("Segoe UI", Font.BOLD, 12));
         header.setPreferredSize(new Dimension(header.getPreferredSize().width, 34));
+        header.setReorderingAllowed(false);
     }
 
     private static void styleButton(JButton button, Color background, Color foreground) {
@@ -479,6 +574,7 @@ public class BackOfficeApp {
         button.setForeground(foreground);
         button.setFont(button.getFont().deriveFont(Font.BOLD, 12f));
         button.setFocusPainted(false);
+        button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
         button.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(background.darker(), 1),
                 BorderFactory.createEmptyBorder(7, 10, 7, 10)));

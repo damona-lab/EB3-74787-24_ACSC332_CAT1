@@ -150,7 +150,7 @@ public class MainController {
                     }
                 }
                 BigDecimal total = saleDao.totalForDate(today);
-                service.submitDailyTotal(AppConfig.get("branch.code", "CHUKA-SHOP"), today, total.doubleValue());
+                service.submitDailyTotal(AppConfig.get("branch.code", "CHUKA-SHOP"), today, total);
                 return applied;
             }
         };
