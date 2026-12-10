@@ -169,7 +169,13 @@ public class MainController {
             Throwable ex = task.getException();
             if (ex instanceof RemoteException || ex instanceof NotBoundException) {
                 statusLabel.setText("Head office offline - working locally.");
-                new Alert(Alert.AlertType.WARNING, "Head office offline").show();   // client keeps working
+                String detail = ex.getMessage() == null ? ex.getClass().getSimpleName() : ex.getMessage();
+                new Alert(Alert.AlertType.WARNING,
+                        "Head office is unreachable (" + detail + ").\n\n"
+                        + "Start ke.ndagani.rmi.HeadOfficeServer on the head-office computer. "
+                        + "For this computer, run: mvn exec:java -Dexec.mainClass=ke.ndagani.rmi.HeadOfficeServer\n"
+                        + "For a remote head office, set headoffice.host in db.properties to its LAN IP, "
+                        + "and allow TCP ports 1099 and 1100 through its firewall.").show();   // client keeps working
             } else if (ex instanceof IllegalStateException) {
                 statusLabel.setText("Check the head office settings in db.properties.");
                 showError("Invalid head office configuration", ex);

@@ -75,7 +75,7 @@ Packages: `model` (entities) - `dao` (interfaces + JDBC) - `security` (PBKDF2) -
 | 6 (a) remote interface, server on port 1099, immutable Serializable `PriceUpdate` | `rmi/HeadOfficeService`, `HeadOfficeServer`, `HeadOfficeServiceImpl`, `PriceUpdate` |
 | 6 (b) Sync menu item (supervisor + admin), background Task, "Head office offline" | `MainController.onSync` |
 
-## 6. Demonstration script (10 minutes)
+## 
 1. `mvn exec:java -Dexec.mainClass=ke.ndagani.tools.SaveSaleSmokeTest` - shows a committed sale and an oversell that **rolls back everything** (the first line of the bad sale is undone too).
 2. Start `HeadOfficeServer`, then `mvn javafx:run`.
 3. Log in as `cashier1`: only the Sales menu. Enter a wrong password 3 times: Login is disabled for 30 s.

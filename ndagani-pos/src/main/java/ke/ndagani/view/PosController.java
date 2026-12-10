@@ -1,6 +1,7 @@
 package ke.ndagani.view;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -13,13 +14,18 @@ import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.Separator;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 import ke.ndagani.dao.InsufficientStockException;
 import ke.ndagani.dao.JdbcProductDao;
 import ke.ndagani.dao.JdbcSaleDao;
@@ -180,6 +186,7 @@ public class PosController {
         String mpesaCode = payment.method() == PaymentMethod.MPESA ? receipt.getReference() : null;
         Sale sale = new Sale(user.getUserId(), LocalDateTime.now(), payment.method(), mpesaCode, vm.getTotal());
         List<SaleItem> items = vm.toSaleItems();   // copied on the FX thread before the background task starts
+        List<CartLine> receiptLines = List.copyOf(vm.getCart());
 
         runTask(new Task<Integer>() {
             @Override
@@ -187,7 +194,7 @@ public class PosController {
                 return saleDao.saveSale(sale, items);   // one transaction; rolls back on insufficient stock
             }
         }, saleId -> {
-            alert(Alert.AlertType.INFORMATION, "Sale #" + saleId + " saved.\n\n" + receipt);
+            showReceipt(saleId, receipt, receiptLines);
             vm.clear();
             referenceField.clear();
             refreshProducts();
@@ -260,5 +267,73 @@ public class PosController {
         Alert alert = new Alert(type, message);
         alert.setHeaderText(null);
         alert.showAndWait();
+    }
+
+    private void showReceipt(int saleId, Receipt receipt, List<CartLine> lines) {
+        Label brand = new Label("NDAGANI AGROVET");
+        brand.getStyleClass().add("receipt-brand");
+        Label heading = new Label("PAYMENT RECEIPT");
+        heading.getStyleClass().add("receipt-heading");
+        Label saleNumber = new Label("SALE  #" + saleId);
+        saleNumber.getStyleClass().add("receipt-sale-number");
+        Label date = new Label(receipt.getIssuedAt().format(DateTimeFormatter.ofPattern("dd MMM yyyy  ·  HH:mm")));
+        date.getStyleClass().add("receipt-muted");
+
+        VBox itemRows = new VBox(10);
+        for (CartLine line : lines) {
+            Label name = new Label(line.getProduct().getName());
+            name.getStyleClass().add("receipt-item-name");
+            Label quantityAndPrice = new Label(line.getQuantity() + " × " + Money.format(line.getUnitPrice()));
+            quantityAndPrice.getStyleClass().add("receipt-muted");
+            VBox description = new VBox(3, name, quantityAndPrice);
+            Label lineTotal = new Label(Money.format(line.getLineTotal()));
+            lineTotal.getStyleClass().add("receipt-item-total");
+            HBox row = new HBox(12, description, new javafx.scene.layout.Region(), lineTotal);
+            row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+            HBox.setHgrow(row.getChildren().get(1), Priority.ALWAYS);
+            itemRows.getChildren().add(row);
+        }
+
+        String paymentLabel = receipt.getMethod().toString();
+        if (receipt.getMethod() == PaymentMethod.MPESA) {
+            paymentLabel += "  ·  " + receipt.getReference();
+        }
+        HBox payment = receiptRow("Payment", paymentLabel, false);
+        HBox total = receiptRow("TOTAL PAID", Money.format(receipt.getAmountDue()), true);
+        HBox tendered = receiptRow("Amount received", Money.format(receipt.getAmountPaid()), false);
+        HBox change = receiptRow("Change", Money.format(receipt.getChangeDue()), false);
+        Label thanks = new Label("Thank you for shopping with us.");
+        thanks.getStyleClass().add("receipt-thanks");
+        thanks.setMaxWidth(Double.MAX_VALUE);
+
+        VBox card = new VBox(14, brand, heading, saleNumber, date, new Separator(), itemRows,
+                new Separator(), payment, total, tendered, change, new Separator(), thanks);
+        card.getStyleClass().add("receipt-card");
+        card.setPrefWidth(390);
+
+        Alert dialog = new Alert(Alert.AlertType.INFORMATION);
+        dialog.setTitle("Sale receipt");
+        dialog.setHeaderText(null);
+        dialog.setGraphic(null);
+        dialog.setContentText(null);
+        dialog.getButtonTypes().setAll(ButtonType.CLOSE);
+        dialog.getDialogPane().setContent(card);
+        dialog.getDialogPane().getStyleClass().add("receipt-dialog");
+        java.net.URL stylesheet = PosController.class.getResource("/css/pos.css");
+        if (stylesheet != null) {
+            dialog.getDialogPane().getStylesheets().add(stylesheet.toExternalForm());
+        }
+        dialog.showAndWait();
+    }
+
+    private static HBox receiptRow(String labelText, String valueText, boolean emphasized) {
+        Label label = new Label(labelText);
+        Label value = new Label(valueText);
+        label.getStyleClass().add(emphasized ? "receipt-total-label" : "receipt-muted");
+        value.getStyleClass().add(emphasized ? "receipt-total-value" : "receipt-row-value");
+        HBox row = new HBox(12, label, new javafx.scene.layout.Region(), value);
+        row.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        HBox.setHgrow(row.getChildren().get(1), Priority.ALWAYS);
+        return row;
     }
 }

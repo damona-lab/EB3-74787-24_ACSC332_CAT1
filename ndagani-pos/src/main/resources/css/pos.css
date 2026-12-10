@@ -258,3 +258,28 @@
 
 /* Invalid quantity remains clearly marked for the cashier. */
 .text-field.invalid { -fx-border-color: #c74438; -fx-border-width: 2px; -fx-border-radius: 7px; }
+
+/* Checkout receipt */
+.receipt-dialog > *.button-bar { -fx-background-color: #f4f6f2; }
+.receipt-dialog > *.button-bar > *.container { -fx-padding: 10px 16px; }
+.receipt-dialog > *.button-bar .button {
+    -fx-background-color: #2d7042;
+    -fx-text-fill: white;
+    -fx-padding: 8px 22px;
+}
+.receipt-card {
+    -fx-background-color: white;
+    -fx-padding: 26px 30px 22px 30px;
+    -fx-spacing: 11px;
+    -fx-min-width: 390px;
+}
+.receipt-brand { -fx-text-fill: #205338; -fx-font-size: 19px; -fx-font-weight: bold; -fx-letter-spacing: 1.2px; }
+.receipt-heading { -fx-text-fill: #829085; -fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 2px; }
+.receipt-sale-number { -fx-text-fill: #253b2c; -fx-font-size: 14px; -fx-font-weight: bold; }
+.receipt-muted { -fx-text-fill: #78847a; -fx-font-size: 11px; }
+.receipt-item-name { -fx-text-fill: #2b3d30; -fx-font-size: 12px; -fx-font-weight: bold; }
+.receipt-item-total, .receipt-row-value { -fx-text-fill: #34463a; -fx-font-size: 12px; }
+.receipt-total-label { -fx-text-fill: #205338; -fx-font-size: 12px; -fx-font-weight: bold; }
+.receipt-total-value { -fx-text-fill: #205338; -fx-font-size: 17px; -fx-font-weight: bold; }
+.receipt-thanks { -fx-text-fill: #52705b; -fx-font-size: 11px; -fx-alignment: center; }
+.receipt-card .separator .line { -fx-border-color: #e5ebe4; -fx-border-width: 1px 0 0 0; }

@@ -1,6 +1,5 @@
 package ke.ndagani.backoffice;
 
-import java.text.ParseException;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -11,6 +10,7 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
 import java.math.BigDecimal;
+import java.text.ParseException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
@@ -18,6 +18,7 @@ import java.util.Optional;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -34,13 +35,14 @@ import javax.swing.JSpinner;
 import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.table.JTableHeader;
 import javax.swing.ListSelectionModel;
 import javax.swing.SpinnerDateModel;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
+
 import ke.ndagani.dao.JdbcProductDao;
 import ke.ndagani.dao.JdbcSaleDao;
 import ke.ndagani.dao.JdbcUserDao;
@@ -160,8 +162,26 @@ public class BackOfficeApp {
         badge.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(113, 151, 123)),
                 BorderFactory.createEmptyBorder(8, 10, 8, 10)));
+        JButton addProduct = new JButton("+ Add product");
+        styleButton(addProduct, new Color(232, 242, 233), DARK_GREEN);
+        addProduct.addActionListener(e -> {
+            tabs.setSelectedIndex(0);
+            clearForm();
+            nameField.requestFocusInWindow();
+        });
+        JButton loadReport = new JButton("Load report");
+        styleButton(loadReport, GREEN, Color.WHITE);
+        loadReport.addActionListener(e -> {
+            tabs.setSelectedIndex(1);
+            loadReport();
+        });
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        actions.setOpaque(false);
+        actions.add(addProduct);
+        actions.add(loadReport);
+        actions.add(badge);
         header.add(titles, BorderLayout.WEST);
-        header.add(badge, BorderLayout.EAST);
+        header.add(actions, BorderLayout.EAST);
         return header;
     }
 
@@ -353,17 +373,20 @@ public class BackOfficeApp {
         progressBar.setStringPainted(true);
         progressBar.setPreferredSize(new Dimension(220, 24));
         loadReportButton.addActionListener(e -> loadReport());
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
-        top.add(sectionHeading("Daily sales report", "Review sales totals for a selected day."));
-        top.add(new JLabel("Date:"));
-        top.add(dateSpinner);
-        top.add(loadReportButton);
-        top.add(progressBar);
+        JPanel top = new JPanel(new BorderLayout(0, 8));
+        top.setOpaque(false);
+        top.add(sectionHeading("Daily sales report", "Review sales totals for a selected day."), BorderLayout.NORTH);
+        JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        controls.setOpaque(false);
+        controls.add(new JLabel("Date:"));
+        controls.add(dateSpinner);
+        controls.add(loadReportButton);
+        controls.add(progressBar);
+        top.add(controls, BorderLayout.CENTER);
         JTable reportTable = new JTable(reportModel);
         reportTable.setRowHeight(30);
         styleTable(reportTable);
         panel.setBackground(APP_BACKGROUND);
-        top.setBackground(APP_BACKGROUND);
         styleButton(loadReportButton, GREEN, Color.WHITE);
         reportTotalLabel.setForeground(GREEN);
         reportTotalLabel.setFont(reportTotalLabel.getFont().deriveFont(Font.BOLD, 14f));

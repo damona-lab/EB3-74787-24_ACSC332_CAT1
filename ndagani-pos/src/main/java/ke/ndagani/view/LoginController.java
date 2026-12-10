@@ -2,6 +2,7 @@ package ke.ndagani.view;
 
 import java.util.Arrays;
 import java.util.Optional;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.beans.property.BooleanProperty;
